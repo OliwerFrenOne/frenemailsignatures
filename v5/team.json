@@ -1,0 +1,20 @@
+{
+  "company": {
+    "legal_name": "Fren One Digital Inc.",
+    "address": ["1095 McKenzie Ave, Suite 300", "Victoria, BC V8P 2L5, Canada"],
+    "website_label": "fren.one",
+    "website_url": "https://fren.one",
+    "tagline": "The Community OS for Lean Teams"
+  },
+  "people": [
+    {
+      "slug": "oliwer-nastaziak",
+      "name": "Oliwer Nastaziak",
+      "title": "Co-Founder & CGO",
+      "email": "oliwer@fren.one",
+      "phone": "",
+      "linkedin": "https://www.linkedin.com/in/oliwer-nastaziak/",
+      "photo": "photo-oliwer.png"
+    }
+  ]
+}
