@@ -16,7 +16,7 @@ fn = B.DESIGNS[B.DESIGN]
 def darkmode(h):
     # Gmail's mobile dark mode lightens dark text and leaves images alone.
     return (h.replace(f"color:{B.INK}", "color:#E6E6EA").replace(f"color:{B.MUTED}", "color:#A3A3B8")
-             .replace("color:#C8C8D0", "color:#55555F"))
+             .replace("color:#C8C8D0", "color:#55555F"))  # separators
 
 def mail(p, dark=False, width=None):
     sig = fn(p, c, "assets")
