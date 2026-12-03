@@ -3,9 +3,11 @@
 
     python3 build.py
 
-Reads team.json and writes one HTML file per person and design into out/.
-To add a teammate, add an entry to "people" in team.json (and a 144x144 round
-headshot in assets/, or leave "photo" empty to use the F1 badge) and run again.
+Reads team.json and writes one HTML file per person into out/, in the team
+design (DESIGN below). To add a teammate, add an entry to "people" in team.json
+and run again; see README.md for headshots.
+
+    python3 build.py --design a-clean     # one of the alternate designs, into out/alternates/
 
 Rules the markup follows so it survives Gmail, Apple Mail and Outlook:
 tables only, every style inline, images are hosted PNGs with fixed sizes,
@@ -14,6 +16,7 @@ no web fonts (Poppins shows only where it is installed, Helvetica/Arial elsewher
 import html
 import json
 import pathlib
+import sys
 
 ROOT = pathlib.Path(__file__).parent
 # Where the images are served from. Gmail fetches them once and caches them.
@@ -46,7 +49,7 @@ def contact_lines(p, c, color, sep_color):
 
 
 def avatar(p, base, size):
-    src = f'{base}/{p["photo"]}' if p.get("photo") else f"{base}/f1-badge.png"
+    src = f'{base}/photo-{p["slug"]}.png' if p.get("photo") else f"{base}/f1-badge.png"
     radius = "50%" if p.get("photo") else "25%"
     return (f'<img src="{src}" width="{size}" height="{size}" alt="{e(p["name"])}" '
             f'style="display:block;width:{size}px;height:{size}px;border:0;border-radius:{radius};">')
@@ -116,6 +119,7 @@ def design_c(p, c, base):
 
 
 DESIGNS = {"a-clean": design_a, "b-banner": design_b, "c-dark-card": design_c}
+DESIGN = "b-banner"  # the team design, picked by Oliwer on 2026-12-03
 
 
 def page(title, body):
@@ -134,20 +138,21 @@ def page(title, body):
 '''
 
 
-def build(base=ASSET_BASE, out="out"):
+def build(design=DESIGN, base=ASSET_BASE):
     data = json.loads((ROOT / "team.json").read_text())
     c = data["company"]
-    outdir = ROOT / out
-    outdir.mkdir(exist_ok=True)
+    outdir = ROOT / "out" if design == DESIGN else ROOT / "out" / "alternates"
+    outdir.mkdir(parents=True, exist_ok=True)
     written = []
     for p in data["people"]:
-        for key, fn in DESIGNS.items():
-            f = outdir / f'{p["slug"]}-{key}.html'
-            f.write_text(page(f'Email signature - {p["name"]}', fn(p, c, base)))
-            written.append(f)
+        name = p["slug"] if design == DESIGN else f'{p["slug"]}-{design}'
+        f = outdir / f"{name}.html"
+        f.write_text(page(f'Email signature - {p["name"]}', DESIGNS[design](p, c, base)))
+        written.append(f)
     return written
 
 
 if __name__ == "__main__":
-    for f in build():
+    design = sys.argv[sys.argv.index("--design") + 1] if "--design" in sys.argv else DESIGN
+    for f in build(design):
         print(f.relative_to(ROOT), f.stat().st_size, "bytes")

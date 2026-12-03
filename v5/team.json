@@ -14,7 +14,34 @@
       "email": "oliwer@fren.one",
       "phone": "",
       "linkedin": "https://www.linkedin.com/in/oliwer-nastaziak/",
-      "photo": "photo-oliwer.png"
+      "photo": true
+    },
+    {
+      "slug": "isaac-butt",
+      "name": "Isaac Butt",
+      "title": "Co-Founder & CEO",
+      "email": "isaac@fren.one",
+      "phone": "",
+      "linkedin": "https://www.linkedin.com/in/isaacbutt/",
+      "photo": true
+    },
+    {
+      "slug": "ryan-kinnear",
+      "name": "Ryan Kinnear",
+      "title": "Co-Founder & CTO",
+      "email": "ryan@fren.one",
+      "phone": "",
+      "linkedin": "https://www.linkedin.com/in/ryan-kinnear-6264a4183/",
+      "photo": true
+    },
+    {
+      "slug": "michael-beggs",
+      "name": "Michael Beggs",
+      "title": "Head of Customer Success",
+      "email": "michael@fren.one",
+      "phone": "",
+      "linkedin": "",
+      "photo": true
     }
   ]
 }

@@ -1,27 +1,21 @@
 # Fren One email signatures (v5)
 
-Three designs built from one template:
+One template, one team design: headshot, orange rule, contact details and the dark Fren One banner. The ready-to-paste signatures are in `out/`, one file per person. `preview.png` shows the whole team, plus an approximation of dark mode on phones and a phone-width view.
 
-| File suffix | Design |
-| --- | --- |
-| `a-clean` | Headshot, orange rule, text |
-| `b-banner` | Same, with the dark Fren One banner underneath |
-| `c-dark-card` | Everything on the brand dark, bars along the bottom |
-
-`preview.png` shows all three in light mode, an approximation of dark mode on phones, and at phone width.
+Two alternate designs are kept in the template: `a-clean` (no banner) and `c-dark-card` (everything on a dark card). Build one with `python3 build.py --design a-clean`; it lands in `out/alternates/`.
 
 ## Add a teammate
 
-1. Add an entry to `people` in `team.json` (`slug`, `name`, `title`, `email`, optional `phone`, `linkedin`, `photo`).
-2. For a headshot, put the source image in `src/photos/`, add a `photo` element for it in `gen-assets.html` and to the list in `gen-assets.js`, then run `node gen-assets.js`. Leave `photo` empty to use the F1 badge instead.
-3. Run `python3 build.py`. The signatures land in `out/`.
-4. Run `python3 preview.py <slug> && node shot.js preview.html preview.png` to check the result.
+1. Add an entry to `people` in `team.json` (`slug`, `name`, `title`, `email`, optional `phone` and `linkedin`).
+2. For a headshot, save a square photo as `src/photos/<slug>.png`, set `"photo": true` and run `node gen-assets.js`. With `"photo": false` the F1 badge is used instead.
+3. Run `python3 build.py`. The signature lands in `out/<slug>.html`.
+4. Run `python3 preview.py && node shot.js preview.html preview.png` to check the result.
 
 Company name, address, website and tagline are in `team.json` under `company`.
 
 ## Install in Gmail
 
-1. Open the HTML file from `out/` in Chrome.
+1. Open your file from `out/` in Chrome.
 2. Select all (Cmd+A) and copy (Cmd+C).
 3. Gmail, Settings, See all settings, General, Signature: create a signature, paste, save.
 
