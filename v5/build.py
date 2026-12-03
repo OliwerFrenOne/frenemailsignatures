@@ -33,19 +33,31 @@ T = 'cellpadding="0" cellspacing="0" border="0" role="presentation"'
 e = html.escape
 
 
-def contact_lines(p, c, color, sep_color):
-    """Two short lines, so nothing has to wrap on a phone:
-    how to reach the person, then where to find the company and their profile."""
+def icon(base, name):
+    return (f'<td valign="middle" style="padding-right:6px;"><img src="{base}/{name}.png" width="16" height="16" alt="" '
+            f'style="display:block;width:16px;height:16px;border:0;"></td>')
+
+
+def contact_lines(p, c, base, color, sep_color):
+    """Two short rows, so nothing has to wrap on a phone:
+    how to reach the person, then where to find the company and their profile.
+    Each entry gets a small icon; the separator sits in its own cell."""
+    cell = f'font-family:{FONT};font-size:13px;line-height:20px;color:{color};white-space:nowrap;'
     link = f"color:{color};text-decoration:none;"
-    sep = f'<span style="color:{sep_color};">&nbsp;&nbsp;|&nbsp;&nbsp;</span>'
-    first = [f'<a href="mailto:{e(p["email"])}" style="{link}">{e(p["email"])}</a>']
+    sep = f'<td valign="middle" style="{cell}color:{sep_color};padding:0 9px;">|</td>'
+
+    def entry(icon_name, href, label):
+        return icon(base, icon_name) + f'<td valign="middle" style="{cell}"><a href="{href}" style="{link}">{label}</a></td>'
+
+    first = [entry("icon-email", f'mailto:{e(p["email"])}', e(p["email"]))]
     if p.get("phone"):
         tel = "".join(ch for ch in p["phone"] if ch.isdigit() or ch == "+")
-        first.append(f'<a href="tel:{tel}" style="{link}">{e(p["phone"]).replace(" ", "&nbsp;")}</a>')
-    second = [f'<a href="{e(c["website_url"])}" style="{link}">{e(c["website_label"])}</a>']
+        first.append(f'<td valign="middle" style="{cell}"><a href="tel:{tel}" style="{link}">{e(p["phone"]).replace(" ", "&nbsp;")}</a></td>')
+    second = [entry("icon-web", e(c["website_url"]), e(c["website_label"]))]
     if p.get("linkedin"):
-        second.append(f'<a href="{e(p["linkedin"])}" style="{link}">LinkedIn</a>')
-    return sep.join(first), sep.join(second)
+        second.append(entry("icon-linkedin", e(p["linkedin"]), "LinkedIn"))
+    row = lambda cells: f'<table {T} style="border-collapse:collapse;"><tr>{sep.join(cells)}</tr></table>'
+    return row(first), row(second)
 
 
 def avatar(p, base, size):
@@ -59,7 +71,7 @@ def text_block(p, c, base, dark):
     name, sub, body, fine = (("#FFFFFF", LAVENDER, "#FFFFFF", DARK_MUTED) if dark
                              else (INK, MUTED, INK, MUTED))
     sep = "#4A4A52" if dark else "#C8C8D0"
-    line1, line2 = contact_lines(p, c, body, sep)
+    line1, line2 = contact_lines(p, c, base, body, sep)
     address = "<br>".join(e(line) for line in c["address"])
     badge = "" if dark else (
         f'<td valign="middle" style="padding-right:6px;"><img src="{base}/f1-badge-sm.png" width="16" height="16" alt="" '
@@ -67,9 +79,9 @@ def text_block(p, c, base, dark):
     return f'''<table {T} style="border-collapse:collapse;">
 <tr><td style="font-family:{FONT};font-size:16px;line-height:22px;font-weight:600;color:{name};">{e(p["name"])}</td></tr>
 <tr><td style="font-family:{FONT};font-size:13px;line-height:19px;color:{sub};">{e(p["title"])}</td></tr>
-<tr><td style="font-family:{FONT};font-size:13px;line-height:20px;color:{body};padding-top:8px;white-space:nowrap;">{line1}</td></tr>
-<tr><td style="font-family:{FONT};font-size:13px;line-height:20px;color:{body};white-space:nowrap;">{line2}</td></tr>
-<tr><td style="padding-top:9px;"><table {T} style="border-collapse:collapse;"><tr>{badge}<td valign="middle" style="font-family:{FONT};font-size:11px;line-height:16px;font-weight:600;color:{body};">{e(c["legal_name"])}</td></tr></table></td></tr>
+<tr><td style="padding-top:9px;">{line1}</td></tr>
+<tr><td style="padding-top:3px;">{line2}</td></tr>
+<tr><td style="padding-top:10px;"><table {T} style="border-collapse:collapse;"><tr>{badge}<td valign="middle" style="font-family:{FONT};font-size:11px;line-height:16px;font-weight:600;color:{body};">{e(c["legal_name"])}</td></tr></table></td></tr>
 <tr><td style="font-family:{FONT};font-size:11px;line-height:16px;color:{fine};padding-top:2px;">{address}</td></tr>
 </table>'''
 

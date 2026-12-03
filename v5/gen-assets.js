@@ -20,7 +20,7 @@ const fs = require('fs');
   }, photos);
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(400);
-  const map = { 'badge': 'f1-badge.png', 'badge-sm': 'f1-badge-sm.png', 'banner': 'banner.png', 'cardbottom': 'card-bottom.png', 'cardtop': 'card-top.png' };
+  const map = { 'badge': 'f1-badge.png', 'badge-sm': 'f1-badge-sm.png', 'icon-email': 'icon-email.png', 'icon-web': 'icon-web.png', 'icon-linkedin': 'icon-linkedin.png', 'banner': 'banner.png', 'cardbottom': 'card-bottom.png', 'cardtop': 'card-top.png' };
   for (const s of photos) map['photo-' + s] = `photo-${s}.png`;
   for (const [id, f] of Object.entries(map)) await p.locator('#' + id).screenshot({ path: 'assets/' + f, omitBackground: true });
   await b.close();
